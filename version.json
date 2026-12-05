@@ -1,8 +1,4 @@
 {
-  "version": "1.0.0",
-  "modelName": "creed-safety-v1",
-  "releaseNotes": "Initial release of Creed Safety model.\n\n- 8 core constitutions\n- 5 persona modes\n- Optimized for local inference",
-  "sizeMb": 4200,
-  "downloadUrl": "https://github.com/Creed-Space/guardian-models/releases/download/v1.0.0/creed-safety-v1.gguf",
-  "checksum": "sha256:placeholder"
+  "available": false,
+  "reason": "No verified Guardian model release is currently published."
 }
