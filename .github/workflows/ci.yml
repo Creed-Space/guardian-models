@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+# Restrict default permissions to read-only (principle of least privilege)
+permissions:
+  contents: read
+
+concurrency:
+  group: guardian-models-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Run manifest validator unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate version.json manifest, release reachability, and repo hygiene
+        run: python scripts/validate_manifest.py version.json --verify-remote --check-repo .
+
+      - name: Lint and type-check validator
+        run: |
+          python -m pip install --quiet black==26.3.1 ruff==0.15.9 mypy==1.15.0
+          black --check scripts tests
+          ruff check scripts tests
+          mypy --strict scripts tests

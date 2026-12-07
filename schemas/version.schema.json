@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Creed-Space/guardian-models/blob/main/schemas/version.schema.json",
+  "title": "Creed Guardian Model Update Manifest",
+  "description": "Discriminated-union schema for guardian-models/version.json.",
+  "type": "object",
+  "oneOf": [
+    {
+      "title": "UnavailableRelease",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["available", "reason"],
+      "properties": {
+        "available": {
+          "const": false
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      }
+    },
+    {
+      "title": "AvailableRelease",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available",
+        "version",
+        "modelName",
+        "releaseNotes",
+        "sizeMb",
+        "downloadUrl",
+        "checksum"
+      ],
+      "properties": {
+        "available": {
+          "const": true
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+        },
+        "modelName": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+        },
+        "releaseNotes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "sizeMb": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "downloadUrl": {
+          "type": "string",
+          "pattern": "^https://github\\.com/Creed-Space/guardian-models/releases/download/v[0-9A-Za-z.-]+/[A-Za-z0-9][A-Za-z0-9._-]*\\.gguf$"
+        },
+        "checksum": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    }
+  ]
+}
